@@ -79,8 +79,18 @@ docs/             discovery note, PRD
 - "STOP" triggers the TMS's own per-shipment opt-out endpoint and the conversation is marked
   so no further message is ever sent for that shipment.
 
+## Bonus features implemented
+- **Pincode serviceability check** before any address write-back (`checkPincode` in
+  `src/tms/client.js`, wired into the address flow in `src/agent/conversation.js`).
+- **Replies in Tamil and Hindi script**, not just Hinglish (see `src/agent/templates.js`).
+- Outbound voice calling was scoped but not built: it needs a telephony provider (Twilio
+  etc.) and credentials this pilot doesn't have; the escalation path that would trigger it
+  (no reply after one reminder) is already implemented in `src/agent/reminder.js`.
+
 ## Status
 Built and tested end-to-end against the live TMS sandbox across all 5 reason codes and all
-4 languages, including abuse, off-topic, discount-refusal, and STOP edge cases. See the
-pinned commit history for how this was built day-by-day; see `eval/run_eval.js` output for
-current accuracy against the 300-conversation gold set.
+4 languages, including abuse, off-topic, discount-refusal, and STOP edge cases.
+`docs/eval-history.md` tracks eval-harness accuracy across the build; see commit history for
+what each fix was and why. Live deployment is intentionally not wired up yet (by request,
+pending a deploy-target decision) — everything else, including the eval/test hooks, runs
+and is verified locally and in CI.
