@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dellivery-ndr-rescue
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+      - key: POLL_ENABLED
+        value: "false"
+      - key: DB_PATH
+        value: /app/server/data/app.db
+      - key: TMS_BASE_URL
+        value: https://d2fx6o52qv8n2b.cloudfront.net

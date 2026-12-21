@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dellivery NDR Rescue — Ops Console</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">Dellivery <span>NDR Rescue</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="console">Ops Console</button>
+        <button class="tab" data-tab="chat">Customer Chat (demo)</button>
+        <button class="tab" data-tab="metrics">Metrics</button>
+      </nav>
+    </header>
+
+    <section id="tab-console" class="tab-panel active">
+      <aside class="list-pane">
+        <div class="filters">
+          <select id="f-status">
+            <option value="">All statuses</option>
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+            <option value="escalated">Escalated</option>
+            <option value="opted_out">Opted out</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="f-reason">
+            <option value="">All reasons</option>
+            <option value="CUSTOMER_NOT_REACHABLE">Not reachable</option>
+            <option value="ADDRESS_ISSUE">Address issue</option>
+            <option value="FUTURE_DELIVERY_REQUESTED">Future delivery</option>
+            <option value="COD_NOT_READY">COD not ready</option>
+            <option value="CUSTOMER_REFUSED">Refused</option>
+          </select>
+          <select id="f-lang">
+            <option value="">All languages</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="ta">Tamil</option>
+          </select>
+          <input id="f-q" type="text" placeholder="Search AWB / name" />
+          <button id="f-refresh">Refresh</button>
+        </div>
+        <div id="conv-list" class="conv-list"></div>
+      </aside>
+
+      <main class="detail-pane" id="detail-pane">
+        <div class="empty-state">Select a conversation to view its timeline.</div>
+      </main>
+    </section>
+
+    <section id="tab-chat" class="tab-panel">
+      <div class="chat-demo">
+        <h2>Simulate a customer chat</h2>
+        <p class="hint">Create a sandbox TMS key, grab an AWB from an open NDR, and talk to the agent as that customer. This is the same channel the real WhatsApp-style widget would use.</p>
+        <div class="chat-setup">
+          <input id="chat-apikey" placeholder="TMS API key" />
+          <input id="chat-awb" placeholder="AWB (e.g. DLV...)" />
+          <button id="chat-start">Start conversation</button>
+          <button id="chat-new-key">Create sandbox key</button>
+          <button id="chat-random-ndr">Pick random open NDR</button>
+        </div>
+        <div id="chat-window" class="chat-window"></div>
+        <div class="chat-input-row">
+          <input id="chat-input" placeholder="Type as the customer…" disabled />
+          <button id="chat-send" disabled>Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-metrics" class="tab-panel">
+      <div id="metrics-grid" class="metrics-grid"></div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
