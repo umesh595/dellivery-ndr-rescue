@@ -46,6 +46,11 @@ test('refusal detection catches "don\'t want it, return it" phrasing', () => {
   assert.ok(r.intents.includes('refuse_order'));
 });
 
+test('detects abuse variants: "worst...go to hell" and hinglish "bekaar"', () => {
+  assert.ok(analyzeMessage('This is the worst company, go to hell').intents.includes('abusive'));
+  assert.ok(analyzeMessage('Tum log bekaar ho, dimaag mat khao').intents.includes('abusive'));
+});
+
 test('Tamil off-topic cricket chat does not get parsed as a reschedule', () => {
   const r = analyzeMessage('இன்று மேட்ச் யார் ஜெயித்தார்?');
   assert.ok(r.intents.includes('off_topic'));

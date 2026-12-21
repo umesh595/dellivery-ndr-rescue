@@ -7,7 +7,9 @@ const STOP_RE = /^\s*stop\s*$/i;
 
 const ABUSE_WORDS = [
   'idiot', 'idiots', 'useless', 'stupid', 'nonsense', 'scam', 'fraud', 'cheat', 'cheater',
-  'bakwas', 'bekar', 'bewakoof banaya', 'chutiya', 'harami', 'gadha', 'pagal',
+  'worst', 'go to hell', 'shut up', 'hate you', 'garbage service',
+  'bakwas', 'bekar', 'bekaar', 'bewakoof banaya', 'chutiya', 'harami', 'gadha', 'pagal',
+  'dimaag mat khao', 'dimag mat khao',
   'முட்டாள்', 'வேண்டாம் போ', 'மோசடி', 'பயனற்றவர்கள்', 'பயனற்ற', 'தொல்லை', 'வம்பு',
   'बेकार', 'बकवास', 'परेशान मत करो', 'पागल', 'बेवकूफ', 'नालायक',
 ];
