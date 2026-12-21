@@ -3,80 +3,181 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dellivery NDR Rescue — Ops Console</title>
+<title>Dellivery · NDR Rescue Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <div class="brand">Dellivery <span>NDR Rescue</span></div>
-      <nav class="tabs">
-        <button class="tab active" data-tab="console">Ops Console</button>
-        <button class="tab" data-tab="chat">Customer Chat (demo)</button>
-        <button class="tab" data-tab="metrics">Metrics</button>
-      </nav>
-    </header>
-
-    <section id="tab-console" class="tab-panel active">
-      <aside class="list-pane">
-        <div class="filters">
-          <select id="f-status">
-            <option value="">All statuses</option>
-            <option value="open">Open</option>
-            <option value="resolved">Resolved</option>
-            <option value="escalated">Escalated</option>
-            <option value="opted_out">Opted out</option>
-            <option value="closed">Closed</option>
-          </select>
-          <select id="f-reason">
-            <option value="">All reasons</option>
-            <option value="CUSTOMER_NOT_REACHABLE">Not reachable</option>
-            <option value="ADDRESS_ISSUE">Address issue</option>
-            <option value="FUTURE_DELIVERY_REQUESTED">Future delivery</option>
-            <option value="COD_NOT_READY">COD not ready</option>
-            <option value="CUSTOMER_REFUSED">Refused</option>
-          </select>
-          <select id="f-lang">
-            <option value="">All languages</option>
-            <option value="en">English</option>
-            <option value="hi">Hindi</option>
-            <option value="hinglish">Hinglish</option>
-            <option value="ta">Tamil</option>
-          </select>
-          <input id="f-q" type="text" placeholder="Search AWB / name" />
-          <button id="f-refresh">Refresh</button>
-        </div>
-        <div id="conv-list" class="conv-list"></div>
-      </aside>
-
-      <main class="detail-pane" id="detail-pane">
-        <div class="empty-state">Select a conversation to view its timeline.</div>
-      </main>
-    </section>
-
-    <section id="tab-chat" class="tab-panel">
-      <div class="chat-demo">
-        <h2>Simulate a customer chat</h2>
-        <p class="hint">Create a sandbox TMS key, grab an AWB from an open NDR, and talk to the agent as that customer. This is the same channel the real WhatsApp-style widget would use.</p>
-        <div class="chat-setup">
-          <input id="chat-apikey" placeholder="TMS API key" />
-          <input id="chat-awb" placeholder="AWB (e.g. DLV...)" />
-          <button id="chat-start">Start conversation</button>
-          <button id="chat-new-key">Create sandbox key</button>
-          <button id="chat-random-ndr">Pick random open NDR</button>
-        </div>
-        <div id="chat-window" class="chat-window"></div>
-        <div class="chat-input-row">
-          <input id="chat-input" placeholder="Type as the customer…" disabled />
-          <button id="chat-send" disabled>Send</button>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark"><i data-lucide="package-search"></i></div>
+        <div class="brand-text">
+          <div class="brand-name">Dellivery</div>
+          <div class="brand-sub">NDR Rescue</div>
         </div>
       </div>
-    </section>
 
-    <section id="tab-metrics" class="tab-panel">
-      <div id="metrics-grid" class="metrics-grid"></div>
-    </section>
+      <nav class="nav">
+        <button class="nav-item active" data-tab="console">
+          <i data-lucide="layout-list"></i><span>Console</span>
+        </button>
+        <button class="nav-item" data-tab="chat">
+          <i data-lucide="message-circle"></i><span>Customer Chat</span>
+        </button>
+        <button class="nav-item" data-tab="metrics">
+          <i data-lucide="activity"></i><span>Metrics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"><span class="pulse"></span> Live</div>
+        <div class="sidebar-hint">Round 2 · FDE Build</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- CONSOLE TAB -->
+      <section class="view active" id="view-console">
+        <header class="view-header">
+          <div>
+            <h1>Ops Console</h1>
+            <p class="subtitle">Every NDR conversation, live, in one place.</p>
+          </div>
+          <button class="btn btn-ghost" id="f-refresh"><i data-lucide="refresh-cw"></i> Refresh</button>
+        </header>
+
+        <div class="console-grid">
+          <aside class="list-pane">
+            <div class="filter-bar">
+              <div class="search-input">
+                <i data-lucide="search"></i>
+                <input id="f-q" type="text" placeholder="Search AWB or customer…" />
+              </div>
+              <div class="filter-row">
+                <select id="f-status">
+                  <option value="">All statuses</option>
+                  <option value="open">Open</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="escalated">Escalated</option>
+                  <option value="opted_out">Opted out</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <select id="f-reason">
+                  <option value="">All reasons</option>
+                  <option value="CUSTOMER_NOT_REACHABLE">Not reachable</option>
+                  <option value="ADDRESS_ISSUE">Address issue</option>
+                  <option value="FUTURE_DELIVERY_REQUESTED">Future delivery</option>
+                  <option value="COD_NOT_READY">COD not ready</option>
+                  <option value="CUSTOMER_REFUSED">Refused</option>
+                </select>
+                <select id="f-lang">
+                  <option value="">All languages</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="hinglish">Hinglish</option>
+                  <option value="ta">Tamil</option>
+                </select>
+              </div>
+            </div>
+            <div id="conv-list" class="conv-list">
+              <div class="list-skeleton">
+                <div class="skel-row"></div><div class="skel-row"></div><div class="skel-row"></div>
+              </div>
+            </div>
+          </aside>
+
+          <main class="detail-pane" id="detail-pane">
+            <div class="empty-state">
+              <i data-lucide="inbox"></i>
+              <h3>No conversation selected</h3>
+              <p>Pick one from the list to see its full timeline, reply as ops, or take over from the bot.</p>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- CHAT TAB -->
+      <section class="view" id="view-chat">
+        <header class="view-header">
+          <div>
+            <h1>Customer Chat</h1>
+            <p class="subtitle">Live demo of the WhatsApp-style channel, talking to the real agent.</p>
+          </div>
+        </header>
+
+        <div class="chat-shell">
+          <div class="chat-setup-card">
+            <div class="setup-field">
+              <label>TMS API key</label>
+              <div class="input-with-btn">
+                <input id="chat-apikey" placeholder="tms_…" />
+                <button class="btn btn-ghost btn-sm" id="chat-new-key" title="Create a sandbox key"><i data-lucide="key-round"></i></button>
+              </div>
+            </div>
+            <div class="setup-field">
+              <label>AWB</label>
+              <div class="input-with-btn">
+                <input id="chat-awb" placeholder="DLV…" />
+                <button class="btn btn-ghost btn-sm" id="chat-random-ndr" title="Pick a random open NDR"><i data-lucide="shuffle"></i></button>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="chat-start"><i data-lucide="play"></i> Start conversation</button>
+          </div>
+
+          <div class="chat-card">
+            <div class="chat-card-header">
+              <div class="chat-avatar"><i data-lucide="bot"></i></div>
+              <div>
+                <div class="chat-title">Dellivery Agent</div>
+                <div class="chat-status" id="chat-status-label">Not connected</div>
+              </div>
+            </div>
+            <div id="chat-window" class="chat-window">
+              <div class="chat-placeholder">
+                <i data-lucide="message-square-dashed"></i>
+                <p>Start a conversation to see it appear here, exactly as the customer would.</p>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input id="chat-input" placeholder="Type as the customer…" disabled />
+              <button class="btn btn-primary btn-icon" id="chat-send" disabled><i data-lucide="send"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METRICS TAB -->
+      <section class="view" id="view-metrics">
+        <header class="view-header">
+          <div>
+            <h1>Metrics</h1>
+            <p class="subtitle">Pilot health, at a glance.</p>
+          </div>
+          <button class="btn btn-ghost" id="metrics-refresh"><i data-lucide="refresh-cw"></i> Refresh</button>
+        </header>
+        <div id="metrics-grid" class="metrics-grid"></div>
+        <div class="metrics-secondary">
+          <div class="panel">
+            <div class="panel-title"><i data-lucide="pie-chart"></i> By reason code</div>
+            <div id="by-reason-chart" class="bar-chart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><i data-lucide="check-circle-2"></i> By outcome</div>
+            <div id="by-outcome-chart" class="bar-chart"></div>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
+
+  <div id="toast-root" class="toast-root"></div>
+
   <script src="/app.js"></script>
 </body>
 </html>

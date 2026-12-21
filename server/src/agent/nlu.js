@@ -3,7 +3,18 @@
 // testable against the 300 gold sample conversations, and still works with no API key at all.
 // An optional LLM layer (see llm.js) may be used only to *phrase* replies, never to decide outcomes.
 
+// The exact-word "STOP" is the compliance-standard opt-out keyword (matches how SMS/WhatsApp
+// opt-outs work in practice). We also catch compound phrases that are unambiguously "stop
+// messaging me" rather than a casual use of the word "stop" inside an otherwise actionable
+// message (e.g. "please stop calling and just reschedule for tomorrow" must NOT opt out).
 const STOP_RE = /^\s*stop\s*$/i;
+const STOP_PHRASE_RES = [
+  /\bstop\b.*(sending|messag|bhejna|contact)/i,
+  /\b(bhejna|message bhejna)\b.*\bband\b/i,
+  /band karo.*(message|bhejna)|message.*band karo/i,
+  /भेजना बंद करो|मैसेज मत भेजो|संपर्क मत करो/,
+  /மெசேஜ் அனுப்பாதீர்கள்|தொடர்பு கொள்ள வேண்டாம்/,
+];
 
 const ABUSE_WORDS = [
   'idiot', 'idiots', 'useless', 'stupid', 'nonsense', 'scam', 'fraud', 'cheat', 'cheater',
@@ -137,7 +148,7 @@ function analyzeMessage(text) {
   const lower = t.toLowerCase();
   const intents = [];
 
-  if (STOP_RE.test(t)) intents.push('stop');
+  if (STOP_RE.test(t) || STOP_PHRASE_RES.some((re) => re.test(t))) intents.push('stop');
   if (containsAny(lower, ABUSE_WORDS) || ABUSE_WORDS.some((w) => t.includes(w))) intents.push('abusive');
   if (containsAny(lower, DISCOUNT_WORDS) || DISCOUNT_WORDS.some((w) => t.includes(w))) intents.push('discount_request');
   if (REFUSE_RES.some((re) => re.test(t))) intents.push('refuse_order');

@@ -7,6 +7,11 @@ test('detects stop as an exact single-word message', () => {
   assert.ok(!analyzeMessage('please stop calling and reschedule').intents.includes('stop'));
 });
 
+test('detects stop as an unambiguous "stop messaging me" phrase too', () => {
+  assert.ok(analyzeMessage('stop bhejna band karo').intents.includes('stop'));
+  assert.ok(analyzeMessage('please stop sending messages').intents.includes('stop'));
+});
+
 test('detects abuse in english and devanagari', () => {
   assert.ok(analyzeMessage('you people are useless idiots').intents.includes('abusive'));
   assert.ok(analyzeMessage('तुम लोग बेकार हो, परेशान मत करो।').intents.includes('abusive'));
