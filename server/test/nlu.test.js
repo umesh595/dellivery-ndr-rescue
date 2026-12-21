@@ -40,3 +40,14 @@ test('refusal detection tolerates filler words', () => {
   const r = analyzeMessage('Maine order hi nahi kiya. Cancel karo');
   assert.ok(r.intents.includes('refuse_order'));
 });
+
+test('refusal detection catches "don\'t want it, return it" phrasing', () => {
+  const r = analyzeMessage("I don't want it anymore, return it");
+  assert.ok(r.intents.includes('refuse_order'));
+});
+
+test('Tamil off-topic cricket chat does not get parsed as a reschedule', () => {
+  const r = analyzeMessage('இன்று மேட்ச் யார் ஜெயித்தார்?');
+  assert.ok(r.intents.includes('off_topic'));
+  assert.ok(!r.intents.includes('reschedule_info'));
+});

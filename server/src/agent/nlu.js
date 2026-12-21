@@ -23,6 +23,7 @@ const DISCOUNT_WORDS = [
 // ("Maine order hi nahi kiya" vs "order nahi kiya").
 const REFUSE_RES = [
   /never ordered/i, /did\s*n['o]?t order/i, /not my order/i, /cancel (it|the order|this|karo|kar ?do|kardo)/i,
+  /don'?t want (it|this)/i, /return it/i, /don'?t want it anymore/i,
   /order.*nahi.*kiya/i, /nahi.*order.*kiya/i, /nahi chahiye/i,
   /ஆர்டர்.*பண்ணலை/, /வேண்டாம்/, /ரத்து செய்/,
   /ऑर्डर.*नहीं.*किया/, /कैंसिल कर ?दो/, /नहीं चाहिए/,
@@ -84,7 +85,7 @@ const SLOT_WORDS = [
 const OFF_TOPIC_WORDS = [
   'match', 'cricket', 'score', 'movie', 'song', 'weather', 'joke', 'news',
   'जीता', 'मैच', 'क्रिकेट', 'मौसम',
-  'போட்டி', 'கிரிக்கெட்', 'வானிலை',
+  'போட்டி', 'கிரிக்கெட்', 'வானிலை', 'மேட்ச்', 'ஜெயித்த',
 ];
 
 const PINCODE_RE = /\b(\d{6})\b/;
