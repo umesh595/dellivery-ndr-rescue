@@ -19,7 +19,8 @@ recorded `outcome_action` is compared to `gold.action`.
 | 3 | 40 | 92.5% | abuse-word coverage gaps, refusal-phrase rigidity |
 | 4 | 60 | 96.7% → 100% | Tamil off-topic vs. date-word collision; "don't want it, return it" refusal phrasing |
 | 5 | 150 | 98.7% → 100% | two more abuse-word variants ("worst...go to hell", "bekaar") |
-| 6 | 300 (full gold set) | see latest automated entry below, or commit history | — |
+| 6 | 300 (full gold set) | 99.0% (297/300) | 2 transient sandbox-flakiness harness failures (not agent bugs); 1 real miss: "stop bhejna band karo" not recognised as STOP |
+| 7 | 60 (regression, post-fix) | 100% | — |
 
 Each failure drove a real fix (not a rule written to match the specific test string) —
 see the corresponding commit messages for what changed and why. The `opt_outs` scoping bug
